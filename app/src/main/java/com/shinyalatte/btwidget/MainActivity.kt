@@ -25,6 +25,13 @@ class MainActivity : Activity() {
         super.onCreate(s)
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(24), dp(48), dp(24), dp(24)) }
         box.addView(TextView(this).apply { text = "Bluetoothウィジェット｜ラテ"; textSize = 24f; setTextColor(Appearance.text(this@MainActivity)) })
+        val installed = packageManager.getPackageInfo(packageName, 0).versionName
+        if (!installed.isNullOrBlank()) box.addView(TextView(this).apply {
+            text = "v$installed"
+            textSize = 13f
+            setTextColor(Appearance.text(this@MainActivity))
+            setPadding(0, dp(4), 0, 0)
+        })
         sw = Switch(this).apply {
             text = "常時通知で表示・操作する"; textSize = 16f; isChecked = Bt.notifEnabled(this@MainActivity)
             setPadding(0, dp(24), 0, dp(16))
